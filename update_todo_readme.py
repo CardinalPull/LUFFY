@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 README_PATH = ROOT / "README.md"
 MARKER = "### 📝 Complete TODO List"
+ORIGINAL_DEV_CODE_SHA = "7463fefd0f55ae2ba0b919e06527588022893495"
 
 EXPECTED_CHANGED_PYTHON_FILES = {
     "luffy/deepscaler/utils.py",
@@ -102,11 +103,17 @@ def format_item(item) -> str:
 
 
 def main():
-    changed_output = git_output("diff", "--name-only", "main...dev", "--", "*.py")
+    changed_output = git_output(
+        "diff",
+        "--name-only",
+        f"main...{ORIGINAL_DEV_CODE_SHA}",
+        "--",
+        "*.py",
+    )
     changed_files = {
         line.strip() for line in changed_output.splitlines() if line.strip()
     }
-    print("Changed Python files between main and dev:")
+    print("Changed Python files between main and the original dev commit:")
     for path in sorted(changed_files):
         print(f"  - {path}")
 
