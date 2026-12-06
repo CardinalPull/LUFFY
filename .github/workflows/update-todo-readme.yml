@@ -1,7 +1,6 @@
 name: Update TODO README
 
-on:
-  workflow_dispatch:
+on: push
 
 permissions:
   contents: write
