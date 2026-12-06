@@ -1,0 +1,35 @@
+name: Update TODO README
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out temporary branch
+        uses: actions/checkout@v4
+        with:
+          ref: temp/todo-readme-update
+          fetch-depth: 0
+
+      - name: Fetch main and dev refs
+        run: git fetch origin main:main dev:dev
+
+      - name: Update README TODO section
+        run: python update_todo_readme.py
+
+      - name: Commit and push to dev
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          if git diff --cached --quiet; then
+            echo "README.md is already up to date."
+            exit 0
+          fi
+          git commit -m "docs: update complete TODO list"
+          git push origin HEAD:dev
